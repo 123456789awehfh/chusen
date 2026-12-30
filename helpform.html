@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>選挙でちゅうせん</title>
+    <link rel="icon" href="icon.png" sizes="any">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+    <a href="index" class="header_top">
+        <img src="icon.png" alt="">
+        <h1>選挙でちゅうせん</h1>
+    </a>
+    <div class="body_content">
+        <h1 class="body_content_titleA">問い合わせフォーム</h1>
+        <p class="body_content_text">
+            問い合わせフォームはこちら。<br>
+            人員不足のため、お手数ですが、<a href="help" class="button_type_D">ヘルプセンター</a>で問題が解決しない場合に問い合わせフォームを活用していただくと助かります。
+        </p>
+        <form id="body_content_form" class="body_content_form">
+            <div class="body_content_form_content">
+                <label for="body_content_form_content_name" class="body_content_form_content_title_required">お名前</label>
+                <input type="text" id="body_content_form_content_name" class="body_content_form_content_name" name="name" placeholder="抽選 太郎" required>
+            </div>
+
+            <div class="body_content_form_content">
+                <label for="body_content_form_content_mail" class="body_content_form_content_title_required">メールアドレス</label>
+                <input type="email" id="body_content_form_content_mail" class="body_content_form_content_mail" name="email" placeholder="info@example.jp" required>
+            </div>
+
+            <div class="body_content_form_content">
+                <label for="body_content_form_content_category"
+                    class="body_content_form_content_title_required">種別</label>
+                <select id="body_content_form_content_category" class="body_content_form_content_category" name="category" required>
+                    <option value="" selected disabled>選択してください</option>
+                    <option value="不具合報告">不具合報告</option>
+                    <option value="ご意見・ご要望">ご意見・ご要望</option>
+                    <option value="その他">その他</option>
+                </select>
+            </div>
+
+            <div class="body_content_form_content">
+                <label for="body_content_form_content_message" class="body_content_form_content_title_required">内容</label>
+                <textarea id="body_content_form_content_message" class="body_content_form_content_message" name="message" rows="5" required placeholder="詳しい内容をご記入ください"></textarea>
+            </div>
+
+
+            <div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+                <label for="websiteUrl">Website</label>
+                <input type="text" id="websiteUrl" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="body_content_form_content body_content_form_content_needreply">
+                <span class="body_content_form_content_title_required">返信は必要ですか？</span>
+                <div class="body_content_form_content_title_required_radio">
+                    <label><input type="radio" name="needreply" class="body_content_form_content_title_required_radio_input" value="必要" required>必要</label>
+                    <label><input type="radio" name="needreply" class="body_content_form_content_title_required_radio_input" value="不要" checked>不要</label>
+                </div>
+            </div>
+
+            <div class="body_content_form_content body_content_form_content_agree_mark">
+                <input type="checkbox" id="body_content_form_content_agree" class="body_content_form_content_agree" name="agree" required>
+                <span class="body_content_form_content_agree_text">
+                    <a href="terms" target="_blank" rel="noopener noreferrer" class="button_type_D">プライバシーポリシー・利用規約</a>
+                </span>
+                <label for="body_content_form_content_agree">を確認し、内容に同意します</label>
+            </div>
+
+            <button type="submit" id="body_content_form_content_btn" class="button_type_C" style="color: #333">送信する</button>
+            <p id="body_content_form_content_status"></p>
+        </form>
+    </div>
+
+
+    <div class="footer">
+        <div class="footer_top">
+            <img src="icon.png" alt="">
+            <h1>Chusen DBA</h1>
+        </div>
+        <div class="footer_center">
+            <a href="index">ホーム</a>
+            <a href="chusen">選挙でちゅうせん</a>
+            <a href="newsmanu">最新情報</a>
+            <a href="help">ヘルプ</a>
+            <a href="terms">利用規約・プライバシーポリシー</a>
+            <a href="https://x.com/taros_1113_2">公式 X（旧Twitter）</a>
+        </div>
+        <div class="footer_bottom">
+            <p>© 2026 Chusen DBA. All Rights Reserved.</p>
+        </div>
+    </div>
+</body>
+
+<div class="main_manu_tab">
+    <div class="bottommanu">
+        <button class="bottommanu_button_A" id="bottommanu_button_A"></button>
+        <button class="bottommanu_button_B" id="bottommanu_button_B"></button>
+    </div>
+
+    <nav id="bottommanu_manu" class="bottommanu_manu">
+        <div class="bottommanu_manu_top">
+            <h1>選挙でちゅうせん サービス</h1>
+            <div class="bottommanu_manu_top_body">
+                <h2>サイト内リンク</h2>
+                <div class="bottommanu_manu_top_body_Atg">
+                    <a href="index">ホーム</a>
+                    <a href="chusen">選挙でちゅうせん</a>
+                    <a href="newsmanu">最新情報</a>
+                    <a href="help">ヘルプ</a>
+                    <a href="terms">利用規約・プライバシーポリシー</a>
+                </div>
+            </div>
+            <div class="bottommanu_manu_top_body">
+                <h2>サイト外リンク</h2>
+                <div class="bottommanu_manu_top_body_Atg">
+                    <a href="https://x.com/taros_1113_2">公式 X（旧Twitter）</a>
+                </div>
+            </div>
+        </div>
+        <div class="bottommanu_manu_bottom">
+            <button class="bottommanu_manu_bottom_close" id="bottommanu_manu_bottom_close">閉じる</button>
+        </div>
+    </nav>
+</div>
+
+<div id="consentBanner" class="consent-banner">
+    <div class="consent-banner-content">
+        <p class="consent-text">
+            当サイトではサービスの利便性向上および規約管理のため、ブラウザのストレージ（Cookie等）を使用しています。<br>
+            詳細については<a href="#terms" id="openTermsLink">利用規約・プライバシーポリシー</a>をご確認ください。
+        </p>
+        <div class="consent-buttons">
+            <button id="btnBannerAgree" class="btn-consent-agree">同意する</button>
+            <button id="btnBannerClose" class="btn-consent-close">閉じる</button>
+        </div>
+    </div>
+</div>
+
+<div id="pcNoticeModal" class="pc-notice-backdrop" style="display: none;">
+    <div class="pc-notice-content">
+        <div class="pc-notice-icon">📱</div>
+        <h2>スマートフォンでの閲覧を推奨します</h2>
+        <p>
+            当サイトはスマートフォン専用のデザインとなっております。<br>
+            パソコンからアクセスされた場合、レイアウトが崩れたり見づらくなる可能性がございます。
+        </p>
+        <button id="btnPcNoticeClose" class="btn-pc-notice-close">このまま閲覧する</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</html>

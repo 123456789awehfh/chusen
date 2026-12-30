@@ -89,35 +89,35 @@ if (bottommanu_manu_bottom_close) {
 =================================================== */
 document.addEventListener('DOMContentLoaded', () => {
 
-  // --------------------------------------------------
-  // 1. トップページ（index.html）のニュース一覧処理
-  // --------------------------------------------------
-  const newsListContainer = document.getElementById('news-list-container');
-  if (newsListContainer) {
-    fetch('news.json')
-      .then(response => {
-        if (!response.ok) throw new Error('ネットワークエラー');
-        return response.json();
-      })
-      .then(newsList => {
-        newsListContainer.innerHTML = '';
+    // --------------------------------------------------
+    // 1. トップページ（index.html）のニュース一覧処理
+    // --------------------------------------------------
+    const newsListContainer = document.getElementById('news-list-container');
+    if (newsListContainer) {
+        fetch('news.json')
+            .then(response => {
+                if (!response.ok) throw new Error('ネットワークエラー');
+                return response.json();
+            })
+            .then(newsList => {
+                newsListContainer.innerHTML = '';
 
-        if (!newsList || newsList.length === 0) {
-          newsListContainer.innerHTML = '<p style="padding: 10px; color: #666;">現在お知らせはありません。</p>';
-          return;
-        }
+                if (!newsList || newsList.length === 0) {
+                    newsListContainer.innerHTML = '<p style="padding: 10px; color: #666;">現在お知らせはありません。</p>';
+                    return;
+                }
 
-        // 最新3件を取得
-        const topNews = newsList.slice(0, 3);
+                // 最新3件を取得
+                const topNews = newsList.slice(0, 3);
 
-        topNews.forEach(item => {
-          const newsAnchor = document.createElement('a');
-          newsAnchor.href = `news.html?id=${item.id}`;
+                topNews.forEach(item => {
+                    const newsAnchor = document.createElement('a');
+                    newsAnchor.href = `news.html?id=${item.id}`;
 
-          // minicontent -> content -> text の順で有るものを採用し、undefinedを防ぐ
-          const displayText = item.minicontent || item.content || item.text || '';
+                    // minicontent -> content -> text の順で有るものを採用し、undefinedを防ぐ
+                    const displayText = item.minicontent || item.content || item.text || '';
 
-          newsAnchor.innerHTML = `
+                    newsAnchor.innerHTML = `
             <div class="body_content_news_tab">
                 <img class="body_content_news_tab_left" src="${item.image || 'icon.png'}" alt="">
                 <div class="body_content_news_tab_right">
@@ -127,68 +127,161 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
           `;
-          newsListContainer.appendChild(newsAnchor);
-        });
-      })
-      .catch(error => {
-        console.error('ニュース一覧の読み込みに失敗しました:', error);
-        newsListContainer.innerHTML = '<p style="padding: 10px; color: #666;">ニュースの読み込みに失敗しました。</p>';
-      });
-  }
-
-  // --------------------------------------------------
-  // 2. 詳細ページ（news.html）のニュース本文読み込み処理
-  // --------------------------------------------------
-  const newsDetailContainer = document.getElementById('news-detail-container');
-  if (newsDetailContainer) {
-    const urlParams = new URLSearchParams(window.location.search);
-    const newsId = urlParams.get('id');
-
-    if (!newsId) {
-      newsDetailContainer.innerHTML = '<p style="padding: 15px; color: #666;">指定されたニュースが見つかりません。</p>';
-      return;
+                    newsListContainer.appendChild(newsAnchor);
+                });
+            })
+            .catch(error => {
+                console.error('ニュース一覧の読み込みに失敗しました:', error);
+                newsListContainer.innerHTML = '<p style="padding: 10px; color: #666;">ニュースの読み込みに失敗しました。</p>';
+            });
     }
 
-    fetch('news.json')
-      .then(response => {
-        if (!response.ok) throw new Error('ネットワークエラー');
-        return response.json();
-      })
-      .then(newsList => {
-        const article = newsList.find(item => item.id === newsId);
+    // --------------------------------------------------
+    // 2. 詳細ページ（news.html）のニュース本文読み込み処理
+    // --------------------------------------------------
+    const newsDetailContainer = document.getElementById('news-detail-container');
+    if (newsDetailContainer) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const newsId = urlParams.get('id');
 
-        if (!article) {
-          newsDetailContainer.innerHTML = '<p style="padding: 15px; color: #666;">該当するニュース記事が見つかりませんでした。</p>';
-          return;
+        if (!newsId) {
+            newsDetailContainer.innerHTML = '<p style="padding: 15px; color: #666;">指定されたニュースが見つかりません。</p>';
+            return;
         }
 
-        // 各要素へデータを流し込み
-        const pageTitleEl = document.getElementById('page-title');
-        const titleEl = document.getElementById('news-title');
-        const dateEl = document.getElementById('news-date');
-        const typeEl = document.getElementById('news-type');
-        const contentEl = document.getElementById('news-content');
-        const imgEl = document.getElementById('news-image');
+        fetch('news.json')
+            .then(response => {
+                if (!response.ok) throw new Error('ネットワークエラー');
+                return response.json();
+            })
+            .then(newsList => {
+                const article = newsList.find(item => item.id === newsId);
 
-        if (pageTitleEl) pageTitleEl.textContent = `${article.title || ''} - 選挙でちゅうせん`;
-        if (titleEl) titleEl.textContent = article.title || '';
-        if (dateEl) dateEl.textContent = article.date || '';
-        if (typeEl) typeEl.textContent = article.type || 'お知らせ';
-        if (imgEl) imgEl.src = article.image || 'icon.png';
+                if (!article) {
+                    newsDetailContainer.innerHTML = '<p style="padding: 15px; color: #666;">該当するニュース記事が見つかりませんでした。</p>';
+                    return;
+                }
 
-        // 本文（content）の表示＆undefined対策
-        if (contentEl) {
-          const mainContent = article.content || article.text || article.minicontent || '';
-          contentEl.innerHTML = mainContent;
-        }
-      })
-      .catch(error => {
-        console.error('ニュース詳細の読み込みに失敗しました:', error);
-        newsDetailContainer.innerHTML = '<p style="padding: 15px; color: #666;">ニュースの読み込みに失敗しました。</p>';
-      });
-  }
+                // 各要素へデータを流し込み
+                const pageTitleEl = document.getElementById('page-title');
+                const titleEl = document.getElementById('news-title');
+                const dateEl = document.getElementById('news-date');
+                const typeEl = document.getElementById('news-type');
+                const contentEl = document.getElementById('news-content');
+                const imgEl = document.getElementById('news-image');
+
+                if (pageTitleEl) pageTitleEl.textContent = `${article.title || ''} - 選挙でちゅうせん`;
+                if (titleEl) titleEl.textContent = article.title || '';
+                if (dateEl) dateEl.textContent = article.date || '';
+                if (typeEl) typeEl.textContent = article.type || 'お知らせ';
+                if (imgEl) imgEl.src = article.image || 'icon.png';
+
+                // 本文（content）の表示＆undefined対策
+                if (contentEl) {
+                    const mainContent = article.content || article.text || article.minicontent || '';
+                    contentEl.innerHTML = mainContent;
+                }
+            })
+            .catch(error => {
+                console.error('ニュース詳細の読み込みに失敗しました:', error);
+                newsDetailContainer.innerHTML = '<p style="padding: 15px; color: #666;">ニュースの読み込みに失敗しました。</p>';
+            });
+    }
+
+    // --------------------------------------------------
+    // 3. ニュース一覧ページ（newsmanu.html）の7件区切りページネーション
+    // --------------------------------------------------
+    const newsManuContainer = document.getElementById('news_manu_container');
+    const paginationContainer = document.getElementById('body_content_news_pagination');
+
+    if (newsManuContainer) {
+        fetch('news.json')
+            .then(response => {
+                if (!response.ok) throw new Error('ネットワークエラー');
+                return response.json();
+            })
+            .then(newsList => {
+                newsManuContainer.innerHTML = '';
+                if (paginationContainer) paginationContainer.innerHTML = '';
+
+                if (!newsList || newsList.length === 0) {
+                    newsManuContainer.innerHTML = '<p style="padding: 10px; color: #666;">現在お知らせはありません。</p>';
+                    return;
+                }
+
+                const totalCount = newsList.length;
+                const perPage = 7; // 1ページあたりの記事数
+                const totalPages = Math.ceil(totalCount / perPage);
+
+                const urlParams = new URLSearchParams(window.location.search);
+                let currentPage = parseInt(urlParams.get('page'), 10);
+                if (isNaN(currentPage) || currentPage < 1) {
+                    currentPage = 1;
+                } else if (currentPage > totalPages) {
+                    currentPage = totalPages;
+                }
+
+                const startIndex = (currentPage - 1) * perPage;
+                const pageItems = newsList.slice(startIndex, startIndex + perPage);
+
+                pageItems.forEach(item => {
+                    const newsAnchor = document.createElement('a');
+                    newsAnchor.href = `news.html?id=${item.id}`;
+
+                    const displayText = item.minicontent || item.content || item.text || '';
+
+                    newsAnchor.innerHTML = `
+            <div class="body_content_news_tab">
+                <img class="body_content_news_tab_left" src="${item.image || 'icon.png'}" alt="">
+                <div class="body_content_news_tab_right">
+                    <div class="body_content_news_tab_right_day">${item.date || ''}</div>
+                    <div class="body_content_news_tab_right_title">${item.title || ''}</div>
+                    <div class="body_content_news_tab_right_text">${displayText}</div>
+                </div>
+            </div>
+          `;
+                    newsManuContainer.appendChild(newsAnchor);
+                });
+
+                // 件数表示とページ移動ボタンを body_content_news_pagination に一体化して生成
+                if (paginationContainer) {
+                    const displayStart = startIndex + 1;
+                    const displayEnd = startIndex + pageItems.length;
+
+                    const countEl = document.createElement('div');
+                    countEl.className = 'body_content_news_pagination_count';
+                    countEl.innerHTML = `<div class="body_content_news_pagination_count_now">${displayStart}〜${displayEnd} 件目表示</div>
+                                         <div class="body_content_news_pagination_count_total">${totalCount} 件</div>`;
+                    paginationContainer.appendChild(countEl);
+
+                    if (totalPages > 1) {
+                        const buttonsWrap = document.createElement('div');
+                        buttonsWrap.className = 'body_content_news_pagination_buttons';
+
+                        for (let p = 1; p <= totalPages; p++) {
+                            const pageLink = document.createElement('a');
+                            pageLink.href = `news_manu.html?page=${p}`;
+                            pageLink.innerHTML = `${p}`;
+                            pageLink.className = 'button_type_E';
+                            if (p === currentPage) {
+                                pageLink.classList.add('button_type_E_2');
+                            }
+                            buttonsWrap.appendChild(pageLink);
+                        }
+
+                        paginationContainer.appendChild(buttonsWrap);
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('ニュース一覧の読み込みに失敗しました:', error);
+                newsManuContainer.innerHTML = '<p style="padding: 10px; color: #666;">ニュースの読み込みに失敗しました。</p>';
+            });
+    }
 
 });
+
+
 
 // chusen-html
 
@@ -814,3 +907,139 @@ function triggerTokakuNews(areaName, type, name, party, label, badgeText) {
     });
 }
 
+
+// helpform.html
+
+/**
+ * 3. ヘルプフォームの送信処理
+ */
+
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxIykwlbfXXseRcqRzmrHkeVK_Dqs9iokH7mregfsqGgp8EVjTQxHFxbiSbXkBv2n2X/exec";
+const COOLDOWN_MS = 60 * 1000; // 60秒間の連続送信防止
+const LAST_SUBMIT_KEY = "chusenContactLastSubmit";
+
+function isHelpFormPage() {
+    const path = window.location.pathname.replace(/\/+$/, "");
+    return path.endsWith("/helpform.html") || path.endsWith("/helpform") || path === "helpform.html" || path === "helpform";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    if (!isHelpFormPage()) return;
+
+    const form = document.getElementById("body_content_form");
+    if (!form) return;
+
+    const nameInput = document.getElementById("body_content_form_content_name");
+    const mailInput = document.getElementById("body_content_form_content_mail");
+    const categorySelect = document.getElementById("body_content_form_content_category");
+    const messageInput = document.getElementById("body_content_form_content_message");
+    const agreeCheckbox = document.getElementById("body_content_form_content_agree");
+    const honeypotInput = document.getElementById("websiteUrl");
+    const submitBtn = document.getElementById("body_content_form_content_btn");
+    const statusEl = document.getElementById("body_content_form_content_status");
+
+    if (nameInput) nameInput.maxLength = 50;
+    if (mailInput) mailInput.maxLength = 100;
+    if (messageInput) messageInput.maxLength = 1000;
+
+    const formOpenedAt = Date.now();
+
+    function setStatus(msg, isError = false) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.style.color = isError ? "#d71618" : "#15803d";
+    }
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const nameVal = nameInput ? nameInput.value.trim() : "";
+        const emailVal = mailInput ? mailInput.value.trim() : "";
+        const categoryVal = categorySelect ? categorySelect.value : "その他";
+        const messageVal = messageInput ? messageInput.value.trim() : "";
+        const needReplyVal = form.needreply && form.needreply.value ? form.needreply.value : "不要";
+        const agreedVal = agreeCheckbox ? agreeCheckbox.checked : false;
+        const honeypotVal = honeypotInput ? honeypotInput.value.trim() : "";
+
+        // 1. ハニーポット対策（隠し欄が埋まっていたらbotとみなす）
+        if (honeypotVal) {
+            form.reset();
+            setStatus("送信が完了しました。");
+            return;
+        }
+
+        // 2. ページ表示後2秒未満の即時送信ブロック
+        if (Date.now() - formOpenedAt < 2000) {
+            setStatus("入力内容を確認のうえ、少し待ってから送信してください。", true);
+            return;
+        }
+
+        // 3. 連続送信クールダウン
+        const lastSubmit = Number(localStorage.getItem(LAST_SUBMIT_KEY) || "0");
+        if (Date.now() - lastSubmit < COOLDOWN_MS) {
+            setStatus("短時間に連続で送信することはできません。しばらくしてからお試しください。", true);
+            return;
+        }
+
+        // 4. 必須・整合性チェック
+        if (!nameVal) {
+            setStatus("お名前を入力してください。", true);
+            return;
+        }
+
+        if (!emailVal) {
+            setStatus("メールアドレスを入力してください。", true);
+            return;
+        }
+
+        if (!messageVal) {
+            setStatus("内容を入力してください。", true);
+            return;
+        }
+
+        if (needReplyVal === "必要" && !emailVal) {
+            setStatus("返信を希望される場合は、メールアドレスを入力してください。", true);
+            return;
+        }
+
+        if (!agreedVal) {
+            setStatus("プライバシーポリシー・利用規約への同意が必要です。", true);
+            return;
+        }
+
+        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.startsWith("ここに")) {
+            setStatus("送信先URLがまだ設定されていません。", true);
+            return;
+        }
+
+        const payload = {
+            name: nameVal,
+            email: emailVal,
+            category: categoryVal,
+            needReply: needReplyVal,
+            agreedPrivacy: true,
+            message: messageVal,
+            honeypot: ""
+        };
+
+        if (submitBtn) submitBtn.disabled = true;
+        setStatus("送信中...");
+
+        try {
+            await fetch(GAS_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+
+            localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+            form.reset();
+            setStatus("送信が完了しました。ご協力ありがとうございます。");
+        } catch (err) {
+            setStatus("送信に失敗しました。時間をおいて再度お試しください。", true);
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+        }
+    });
+});
